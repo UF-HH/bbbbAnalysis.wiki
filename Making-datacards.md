@@ -40,6 +40,13 @@ combine : how to combine them.
 
 ### About ``makeDatacardsAndWorkspaces.py``
 
+Parameters to pass from the config:
+* ``datas``, ``sigs`` and ``bkgs``. Note that if a replacement of name was done, this is applied to the input names.
 * ``combinations`` : a list of items to combine (everything in a sub-list will be combined in a single datacard)
 * ``dataset`` : will give the name to the card
+
+Input systematics are configured in the ``systs`` list. The first value is the type, the others are tuples that contain the processes the systematic applies to (with wildcards) and the value.
+Note that if the type contains ``fromInput`` an action is performed:
+*  ``fromInput:lnN`` : the alternative histograms up/down are read and the difference in yield is applied as a lnN uncertainty. Uncertainties that are below ``syst_lnN_prune_value`` (both up and down below this threshold in abs value) are ignored. Use ``syst_lnN_prune_value = None`` to keep all uncertainties.
+* ``fromInput:shape`` : the alternative histograms are used as shape uncertainties
 
