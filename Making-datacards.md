@@ -23,7 +23,19 @@ Each entry is formatted with these entries
 1 : list of directions, normally ['up', 'down']
 2 : how to access the histogram name created by fill_histograms.
     'wsyst' for a systematic computed with an alternative weight
+    'altsample' for a systematic computed with an alternative sample
+    'wsyst_nodir' for a systematic computed with an alternative that has no direction. In this case the list of directions must be [None]
+3 : optional, a string to rename this systematics
+```
 
+The list ``to_combine`` lists groups of systematic histograms that are combined into a single one.
+```
+name    : how to call the output systematic
+inputs  : name of the individual histograms to combine
+read_as : how to format the name of individual histograms (NOTE: no direction is expected in the name)
+combine : how to combine them.
+          'quadrature' for sum in quadrature of positive / negative deviations in each bin (separately)
+          'maxmin' for min / max value in each bin (separately)
 ```
 
 ### About ``makeDatacardsAndWorkspaces.py``
