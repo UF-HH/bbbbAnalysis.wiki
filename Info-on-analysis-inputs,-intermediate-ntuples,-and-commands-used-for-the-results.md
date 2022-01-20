@@ -42,10 +42,10 @@ The HH physics model is available here (taken from the cms-hh gitlab - to be com
 
 It includes the new top mass uncertainty scheme (released after the HIG-20-005 PAS was public, used in the paper results at CWR).
 
-**Command to generate cards : limits ** . We disable the NNLO scaling to rescale the sig strength to the xs (as scripts use the NLO formula)
+**Command to generate cards : limits** . We disable the NNLO scaling to rescale the sig strength to the xs (as scripts use the NLO formula)
 ```text2workspace.py datacardrun2_GGFcateg1.txt -P hh_model:model_default -o {otuputname} -m 125 --PO doBRscaling=False doHscaling=False doNNLOscaling=False```
 
-**Command to generate cards : likelihoods ** . We enable the NNLO scaling.
+**Command to generate cards : likelihoods** . We enable the NNLO scaling.
 ```text2workspace.py datacardrun2_GGFcateg1.txt -P hh_model:model_default -o {otuputname} -m 125 --PO doBRscaling=False doHscaling=False```
 
 **Command to run limits on signal strength (stat+syst)** . We freeze mtop_ggHH to not double-count it with the new one included in the HH model already.
